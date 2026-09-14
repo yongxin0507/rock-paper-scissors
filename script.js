@@ -35,9 +35,12 @@ function conv(num){
 
 function playGame(){
     
-    if (humanScore<5 || computerScore< 5){
-        playRound();
+    playRound();
+    if (computerScore ==5 || humanScore==5){
+        announcement();
+        return;
     }
+
     function playRound(){
         let x = getComputerChoice();
         let diff = x-y;
@@ -54,7 +57,6 @@ function playGame(){
             results.textContent = ("It's a tie!\n");
         }
         score();
-        console.log ("-".repeat(100));
     }
 }
 function score(){
@@ -101,11 +103,13 @@ buttons.forEach(button=>{
         playGame();
     });
 })
-if (humanScore>computerScore){
-    console.log ("You WIN!" );
-} else if (humanScore<computerScore){
-    console.log ("You LOSE");
-} else {
-    console.log ("It's a TIE!")
+function announcement(){
+    if (humanScore>computerScore){
+        results.textContent += ("You WIN!" );
+    } else if (humanScore<computerScore){
+        results.textContent += ("You LOSE");
+    } else {
+        results.textContent += ("It's a TIE!")
+    }
 }
 score();
