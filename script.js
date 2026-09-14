@@ -3,8 +3,9 @@ let computerScore = 0;
 const rock = document.querySelector("#rock");
 const paper = document.querySelector("#paper");
 const scissor = document.querySelector("#scissor");
-
 const buttons = document.querySelectorAll("button");
+
+const results = document.querySelector("#results")
 
 rock.textContent = "rock";
 paper.textContent = "paper";
@@ -34,33 +35,31 @@ function conv(num){
 
 function playGame(){
     
-    /*for (let i=0; i<5; i++) {
+    if (humanScore<5 || computerScore< 5){
         playRound();
-    } 
-    */  
-    playRound();
+    }
     function playRound(){
         let x = getComputerChoice();
         let diff = x-y;
         if (diff==1) {
-            console.log (`You lose! ${conv(y)} beats ${conv(x)}!`);
+            results.textContent = (`You lose! ${conv(y)} beats ${conv(x)}!\n`);
             computerScore++;
         } else if (diff==-2) {
-            console.log (`You Lose! ${conv(x)} beats ${conv(y)}!`);
+            results.textContent = (`You Lose! ${conv(x)} beats ${conv(y)}!\n`);
             computerScore++;
         } else if (diff == -1||diff==2) {
-            console.log (`You Win! ${conv(y)} beats ${conv(x)}!`);
+            results.textContent = (`You Win! ${conv(y)} beats ${conv(x)}!\n`);
             humanScore++;
         } else {
-            console.log("It's a tie!");
+            results.textContent = ("It's a tie!\n");
         }
         score();
-        console.log("-".repeat(100));
+        console.log ("-".repeat(100));
     }
 }
 function score(){
-    console.log("User score: " + humanScore);
-    console.log("Bot score: " + computerScore);
+    results.textContent += ("User score: " + humanScore + "\n");
+    results.textContent += ("Bot score: " + computerScore + "\n");
 }
 function testing (){
     let count1 = 0;
@@ -79,13 +78,13 @@ function testing (){
         }
     }
 
-    console.log("rock = " + count1);
-    console.log("paper = " + count2);
-    console.log("scissor = " + count3);
+    console.log ("rock = " + count1);
+    console.log ("paper = " + count2);
+    console.log ("scissor = " + count3);
 
 }
 /*testing();
-console.log("-".repeat(50));*/
+console.log ("-".repeat(50));*/
 let y;
 buttons.forEach(button=>{
     button.addEventListener("click", () => {
@@ -103,10 +102,10 @@ buttons.forEach(button=>{
     });
 })
 if (humanScore>computerScore){
-    console.log("You WIN!" );
+    console.log ("You WIN!" );
 } else if (humanScore<computerScore){
-    console.log("You LOSE");
+    console.log ("You LOSE");
 } else {
-    console.log("It's a TIE!")
+    console.log ("It's a TIE!")
 }
 score();
