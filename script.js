@@ -49,14 +49,6 @@ function playGame(){
         playRound();
     } 
     */  
-
-    buttons.forEach(button=>{
-        button.addEventListener("click", () => {
-            let y = button.id;
-
-            console.log(y);
-        });
-    })
     playRound();
     function playRound(){
         let x = getComputerChoice();
@@ -103,9 +95,24 @@ function testing (){
     console.log("scissor = " + count3);
 
 }
-testing();
-console.log("-".repeat(50));
-playGame();
+/*testing();
+console.log("-".repeat(50));*/
+let y;
+buttons.forEach(button=>{
+    button.addEventListener("click", () => {
+        y = button.id;
+        
+        if (y === "rock"){
+            y= 1;
+        }else if (y === "paper"){
+            y= 2;
+        }else {
+            y= 3;
+        }
+
+        playGame();
+    });
+})
 if (humanScore>computerScore){
     console.log("You WIN!" );
 } else if (humanScore<computerScore){
