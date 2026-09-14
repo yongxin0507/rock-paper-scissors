@@ -22,17 +22,6 @@ function getComputerChoice(){
     }
 }
 
-function getHumanChoice(){
-    let answer = prompt("What is your move?").toLowerCase();
-    if (answer === "rock"){
-        return 1;
-    }else if (answer === "paper"){
-        return 2;
-    }else {
-        return 3;
-    }
-}
-
 function conv(num){
     if (num===1){
         return num = "rock"
