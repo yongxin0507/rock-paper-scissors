@@ -1,5 +1,14 @@
 let humanScore = 0;
 let computerScore = 0;
+const rock = document.querySelector("#rock");
+const paper = document.querySelector("#paper");
+const scissor = document.querySelector("#scissor");
+
+const buttons = document.querySelectorAll("button");
+
+rock.textContent = "rock";
+paper.textContent = "paper";
+scissor.textContent = "scissor";
 
 function getComputerChoice(){
     let compChoice = Math.random()
@@ -36,12 +45,21 @@ function conv(num){
 
 function playGame(){
     
-    for (let i=0; i<5; i++) {
+    /*for (let i=0; i<5; i++) {
         playRound();
-    }   
+    } 
+    */  
+
+    buttons.forEach(button=>{
+        button.addEventListener("click", () => {
+            let y = button.id;
+
+            console.log(y);
+        });
+    })
+    playRound();
     function playRound(){
         let x = getComputerChoice();
-        let y = getHumanChoice();
         let diff = x-y;
         if (diff==1) {
             console.log (`You lose! ${conv(y)} beats ${conv(x)}!`);
